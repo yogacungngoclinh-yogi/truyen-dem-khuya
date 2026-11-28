@@ -142,15 +142,18 @@ def main():
             if not anh:
                 print("thieu anh truyen", so); continue
             trang = []
+            mot_anh = s.get("kieu") == "1-anh"          # truyện dài: mỗi khung 1 ảnh, không dò khung
+            if mot_anh and len(anh) != len(s["panels"]):
+                print("truyen", so, "can", len(s["panels"]), "anh, co", len(anh)); continue
             for i, f in enumerate(anh):
-                khung, chac = dk.khung(f)
+                khung, chac = ([None], True) if mot_anh else dk.khung(f)
                 mau += (not chac)
                 with Image.open(f) as _im:
                     tl = round(_im.height / _im.width, 4)
                 trang.append({"anh": lam_anh(f, so, i == 0), "khung": khung, "chac": chac, "tl": tl})
             dong = [{"id": "ten", "vn": f"{s['ten_vn']}. {s['phu_de_vn']}".strip().rstrip(".") + ".", "en": f"{s['ten_en']}. {s['phu_de_en']}".strip().rstrip(".") + ".", "trang": 0, "khung": -1}]
             for k, p in enumerate(s["panels"]):
-                dong.append({"id": f"k{k + 1}", "vn": p["vn"], "en": p["en"], "trang": k // 4, "khung": k % 4})
+                dong.append({"id": f"k{k + 1}", "vn": p["vn"], "en": p["en"], "trang": k if mot_anh else k // 4, "khung": 0 if mot_anh else k % 4})
             dong.append({"id": "bh", "vn": "Bài học: " + s["bai_hoc_vn"], "en": "Moral: " + s["bai_hoc_en"], "trang": len(anh) - 1, "khung": -2})
             (APP / "am-thanh" / f"{so:02d}").mkdir(exist_ok=True)
             for d in dong:
@@ -163,7 +166,7 @@ def main():
                 slug = re.sub(r"[^a-z0-9]+", "-", en.lower()).strip("-")
                 tu.append({"en": en, "vn": vn, "am": f"am-thanh/tu/{slug}.mp3"})
                 tu_thu[f"tu/{slug}"] = (f"tu/{slug}", en, "en", APP / "am-thanh" / "tu" / f"{slug}.mp3")
-            ds.append({"so": so, "chuDe": cd_key,
+            ds.append({"so": so, "chuDe": s.get("chu_de", cd_key), "dai": mot_anh,
                        "baiHocVn": s["bai_hoc_vn"], "baiHocEn": s["bai_hoc_en"],
                        "hoi": [{"vn": q[0], "en": q[1], "dVn": d[0], "dEn": d[1]} for q, d in zip(h.get("h", []), h.get("d", [["", ""]] * 2))], "tu": tu, "tenVn": s["ten_vn"], "tenEn": s["ten_en"],
                        "phuDeVn": s["phu_de_vn"], "phuDeEn": s["phu_de_en"],

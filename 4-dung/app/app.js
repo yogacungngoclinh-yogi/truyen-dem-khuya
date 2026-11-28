@@ -21,12 +21,13 @@
 
   /* ---------- TỦ TRUYỆN ---------- */
   function veLoc() {
-    const ds = [['tat-ca', 'Tất cả'], ...Object.entries(CD), ['thich', '♥ Bé thích']];
+    const ds = [['tat-ca', 'Tất cả'], ['dai', '📖 Truyện dài'], ...Object.entries(CD), ['thich', '♥ Bé thích']];
     $('loc').innerHTML = ds.map(([k, v]) => `<button data-k="${k}" aria-pressed="${k === loc}">${v}</button>`).join('');
   }
   function veLuoi() {
     let ds = T;
     if (loc === 'thich') ds = T.filter(t => thich.has(t.so));
+    else if (loc === 'dai') ds = T.filter(t => t.dai);
     else if (loc !== 'tat-ca') ds = T.filter(t => t.chuDe === loc);
     $('luoi').innerHTML = ds.length ? ds.map(t => `
       <div class="the" role="button" tabindex="0" data-so="${t.so}" aria-label="${t.tenVn}">
@@ -152,9 +153,9 @@
     if (ngay) { el.style.transition = 'none'; requestAnimationFrame(() => el.style.transition = ''); }
     datKhung(el, caTrang || d.khung < 0 ? null : p.khung[d.khung], p.chac, p.tl);
     $('nutCaTrang').textContent = caTrang || d.khung < 0 ? 'Phóng to khung' : 'Xem cả trang';
-    $('nutCaTrang').classList.toggle('an', d.khung < 0);
+    $('nutCaTrang').classList.toggle('an', d.khung < 0 || !!tr.dai);
     // lời
-    $('soKhung').textContent = d.khung === -1 ? 'Tên truyện' : d.khung === -2 ? 'Bài học' : 'Khung ' + d.id.slice(1);
+    $('soKhung').textContent = d.khung === -1 ? 'Tên truyện' : d.khung === -2 ? 'Bài học' : (tr.dai ? 'Cảnh ' + d.id.slice(1) + '/' + (tr.dong.length - 2) : 'Khung ' + d.id.slice(1));
     $('loiVn').innerHTML = boChu(d.vn);
     $('loiEn').innerHTML = boChu(d.en);
     [...$('cham').children].forEach((c, i) => c.classList.toggle('nay', i === buoc));
@@ -304,7 +305,7 @@
   $('nutLui').addEventListener('click', () => sangBuoc(buoc - 1));
   $('veTu').addEventListener('click', veTuTruyen);
   $('nutCaTrang').addEventListener('click', () => { caTrang = !caTrang; hienBuoc(); });
-  $('khungTrang').addEventListener('click', () => { if (tr.dong[buoc].khung >= 0) { caTrang = !caTrang; hienBuoc(); } });
+  $('khungTrang').addEventListener('click', () => { if (tr.dong[buoc].khung >= 0 && !tr.dai) { caTrang = !caTrang; hienBuoc(); } });
   $('truyenTruoc').addEventListener('click', () => doiTruyen(-1));
   $('truyenTiep').addEventListener('click', () => doiTruyen(1));
   $('nutThich').addEventListener('click', () => { doiThich(tr.so); $('nutThich').classList.toggle('co', thich.has(tr.so)); });

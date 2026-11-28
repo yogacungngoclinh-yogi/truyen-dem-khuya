@@ -1,6 +1,6 @@
 ﻿# Truyện Đêm Khuya
 
-App web cho bé nghe truyện trước giờ ngủ: 280 truyện tranh đạo đức song ngữ Anh – Việt, có giọng đọc, chữ sáng dần theo lời đọc. Thương hiệu Linora Yoga. Làm ngày 2026-11-07.
+App web cho bé nghe truyện trước giờ ngủ: 283 truyện (280 ngắn + 3 truyện dài) tranh đạo đức song ngữ Anh – Việt, có giọng đọc, chữ sáng dần theo lời đọc. Thương hiệu Linora Yoga. Làm ngày 2026-11-07.
 
 ## Dùng
 
@@ -56,3 +56,4 @@ Giọng: Việt `vi-VN-HoaiMyNeural` (-12%), Anh `en-US-JennyNeural` (-15%, cùn
 - 2026-11-11: chuẩn bị bổ sung 50 truyện (số 81–130, 5 nhóm mới): `--nguon` nhận nhiều dự án, thêm 5 nhóm, soạn sẵn câu hỏi + đáp án + 5 từ cho 50 truyện (`noi-dung/hoi-tu.json`). Chờ ảnh ChatGPT từ dự án `2026-11-11-khac-truyen-tranh-ban-than-50`. Bản v8.
 - 2026-11-12: chuẩn bị đợt 3: 50 truyện số 131–180 (5 nhóm tư duy/nhân cách/kỹ năng sống/gia đình), câu hỏi + đáp án + từ vựng soạn sẵn; chờ ảnh ChatGPT từ dự án `2026-11-12-khac-truyen-tranh-nhan-cach-50`.
 - 2026-11-13: thêm 200 truyện: 81–130 (ban-than-50), 131–180 (nhan-cach-50), 181–280 (cloud-100: 100 truyện anh tạo sẵn, chép lời từ ảnh, số gốc 131–230 đổi +50). Ảnh mới tỉ lệ 2:3 (app đọc `tl` từng trang). Đủ giọng Anh + Việt (3560 câu). Bản v10. Edge-tts chặn giọng Việt → thu cách nhau 3 giây/câu, chạy lặp tới khi hết thiếu.
+- 2026-11-28: thêm mục **Truyện dài** (kiểu `1-anh`: 12 cảnh, mỗi cảnh 1 ảnh 2:3 không chữ, chữ do app hiện). 3 truyện mẫu 301–303 trong du-an/2026-11-28-khac-truyen-dai-3-thu (thêm làm nguồn thứ 5 của xay-app.py). v11.
