@@ -150,6 +150,11 @@
     const img = $('anhTrang');
     if (anhDangHien !== p.anh) { img.src = p.anh; anhDangHien = p.anh; }
     const el = $('trang');
+    const doiCho = tr.dai ? $('khungTrang') : $('doc');          // truyện dài: lời nằm trên ảnh
+    if ($('loiDoc').parentNode !== doiCho) {
+      tr.dai ? doiCho.appendChild($('loiDoc')) : doiCho.insertBefore($('loiDoc'), $('san').nextSibling);
+      $('loiDoc').classList.toggle('tren-anh', !!tr.dai);
+    }
     if (ngay) { el.style.transition = 'none'; requestAnimationFrame(() => el.style.transition = ''); }
     datKhung(el, caTrang || d.khung < 0 ? null : p.khung[d.khung], p.chac, p.tl);
     $('nutCaTrang').textContent = caTrang || d.khung < 0 ? 'Phóng to khung' : 'Xem cả trang';
@@ -186,6 +191,9 @@
       ty = kep(Hk / 2 - s * (y + h / 2) * Ph, Hk - s * Ph, 0);
     }
     k.style.width = Ww + 'px'; k.style.height = Math.round(Hk) + 'px';
+    const ld = $('loiDoc');
+    if (ld.classList.contains('tren-anh')) { const wa = box ? Ww : Math.round(s * Pw); ld.style.left = Math.round((Ww - wa) / 2) + 'px'; ld.style.width = wa + 'px'; }
+    else { ld.style.left = ld.style.width = ''; }
     el.style.width = Pw + 'px'; el.style.height = Ph + 'px';
     el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
   }

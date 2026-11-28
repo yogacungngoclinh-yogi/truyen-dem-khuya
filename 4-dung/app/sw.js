@@ -1,7 +1,7 @@
 /* Lưu app để mở nhanh; truyện đã xem (ảnh + giọng) nghe lại được khi mất mạng.
    Sửa file → tăng ?v= trong index.html và đổi BAN dưới đây. */
-const BAN = 'truyen-dem-khuya-v11';
-const CORE = ['./', 'index.html', 'style.css?v=9', 'app.js?v=9', 'du-lieu.js?v=9', 'manifest.webmanifest', 'anh/logo.png'];
+const BAN = 'truyen-dem-khuya-v13';
+const CORE = ['./', 'index.html', 'style.css?v=13', 'app.js?v=13', 'du-lieu.js?v=13', 'manifest.webmanifest', 'anh/logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(BAN).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== BAN).map(k => caches.delete(k)))).then(() => self.clients.claim()));
