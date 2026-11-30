@@ -1,6 +1,6 @@
 ﻿# Truyện Đêm Khuya
 
-App web cho bé nghe truyện trước giờ ngủ: 288 truyện (280 ngắn + 8 truyện dài) tranh đạo đức song ngữ Anh – Việt, có giọng đọc, chữ sáng dần theo lời đọc. Thương hiệu Linora Yoga. Làm ngày 2026-11-07.
+App web cho bé nghe truyện trước giờ ngủ: 292 truyện (280 ngắn + 12 truyện dài) tranh đạo đức song ngữ Anh – Việt, có giọng đọc, chữ sáng dần theo lời đọc. Thương hiệu Linora Yoga. Làm ngày 2026-11-07.
 
 ## Dùng
 
@@ -59,3 +59,4 @@ Giọng: Việt `vi-VN-HoaiMyNeural` (-12%), Anh `en-US-JennyNeural` (-15%, cùn
 - 2026-11-28: thêm mục **Truyện dài** (kiểu `1-anh`: 12 cảnh, mỗi cảnh 1 ảnh 2:3 không chữ, chữ do app hiện). 3 truyện mẫu 301–303 trong du-an/2026-11-28-khac-truyen-dai-3-thu (thêm làm nguồn thứ 5 của xay-app.py). v11.
 - 2026-11-28: Truyện dài: lời đè lên ảnh (font Baloo 2, VN trắng, EN vàng), v13.
 - 2026-11-29: thêm 5 truyện dài 304–308 (du-an/2026-11-29-khac-truyen-dai-5-thu, nguồn thứ 6 của xay-app.py), cắt dấu góc ảnh, v14.
+- 2026-11-30: thêm 4 truyện dài 309, 310, 312, 313 (nguồn thứ 7, du-an/2026-11-30-khac-truyen-dai-100-thu), cắt dấu góc ảnh Gemini, v15.
