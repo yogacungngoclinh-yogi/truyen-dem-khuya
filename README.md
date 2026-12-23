@@ -60,3 +60,4 @@ Giọng: Việt `vi-VN-HoaiMyNeural` (-12%), Anh `en-US-JennyNeural` (-15%, cùn
 - 2026-11-28: Truyện dài: lời đè lên ảnh (font Baloo 2, VN trắng, EN vàng), v13.
 - 2026-11-29: thêm 5 truyện dài 304–308 (du-an/2026-11-29-khac-truyen-dai-5-thu, nguồn thứ 6 của xay-app.py), cắt dấu góc ảnh, v14.
 - 2026-11-30: thêm 4 truyện dài 309, 310, 312, 313 (nguồn thứ 7, du-an/2026-11-30-khac-truyen-dai-100-thu), cắt dấu góc ảnh Gemini, v15.
+- 2026-12-23: đưa lên https://www.linorayoga.com/apps/moral-story/ (qua J:/_Apps/linora-apps: commit → `python dung.py` → `npx wrangler@4 deploy`; git push không tự cập nhật bản này). sw.js chỉ xoá cache của chính app, v16.
